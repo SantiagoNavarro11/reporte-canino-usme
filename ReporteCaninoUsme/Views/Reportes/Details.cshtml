@@ -1,0 +1,41 @@
+@model Reporte
+@{
+    // Defino el título de la pestaña del navegador para esta vista
+    ViewData["Title"] = "Detalle del reporte";
+}
+
+<div class="encabezado-seccion">
+    <h1>Detalle del reporte</h1>
+    <p>Información completa del caso registrado.</p>
+</div>
+
+<div class="detalle-reporte">
+    @if (!string.IsNullOrEmpty(Model.ImagenRuta))
+    {
+        <img class="detalle-reporte__imagen" src="@Model.ImagenRuta" alt="Foto del caso reportado en @Model.Barrio" />
+    }
+    <div class="detalle-reporte__cuerpo">
+        <ul class="detalle-reporte__lista">
+            <li>
+                <span class="detalle-reporte__etiqueta">Barrio</span>
+                @Model.Barrio
+            </li>
+            <li>
+                <span class="detalle-reporte__etiqueta">Dirección</span>
+                @Model.Direccion
+            </li>
+            <li>
+                <span class="detalle-reporte__etiqueta">Descripción</span>
+                @Model.Descripcion
+            </li>
+            <li>
+                <span class="detalle-reporte__etiqueta">Fecha del reporte</span>
+                @Model.FechaReporte.ToString("dd 'de' MMMM 'de' yyyy, hh:mm tt")
+            </li>
+        </ul>
+
+        <div style="margin-top: 20px;">
+            <a class="boton-secundario" asp-action="Index">&larr; Volver al listado</a>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,73 @@
+@model Reporte
+@{
+    // Defino el título de la pestaña del navegador para esta vista
+    ViewData["Title"] = "Nuevo reporte";
+}
+
+<div class="encabezado-seccion">
+    <h1>Reportar un caso</h1>
+    <p>Cuéntanos dónde viste al animal y adjunta una foto si es posible.</p>
+</div>
+
+<!-- Uso enctype multipart/form-data porque el formulario envía un archivo de imagen -->
+<form class="tarjeta-formulario" asp-action="Create" method="post" enctype="multipart/form-data">
+    <!-- Este token protege el formulario contra ataques de falsificación de solicitud -->
+    @Html.AntiForgeryToken()
+
+    <!-- Muestro aquí un resumen de errores generales de validación, si los hay -->
+    <div asp-validation-summary="ModelOnly" class="texto-error"></div>
+
+    <div class="grupo-campo">
+        <label asp-for="Barrio">Barrio</label>
+        <input asp-for="Barrio" type="text" placeholder="Ej: El Virrey, Alfonso López, Yomasa..." />
+        <span asp-validation-for="Barrio" class="texto-error"></span>
+    </div>
+
+    <div class="grupo-campo">
+        <label asp-for="Direccion">Dirección o punto de referencia</label>
+        <input asp-for="Direccion" type="text" placeholder="Ej: Calle 82 sur con carrera 3 este" />
+        <span asp-validation-for="Direccion" class="texto-error"></span>
+    </div>
+
+    <div class="grupo-campo">
+        <label asp-for="Descripcion">Descripción del caso</label>
+        <textarea asp-for="Descripcion" placeholder="Describe al animal: tamaño, color, estado, comportamiento..."></textarea>
+        <span asp-validation-for="Descripcion" class="texto-error"></span>
+    </div>
+
+    <div class="grupo-campo">
+        <label for="archivoImagen">Foto del animal</label>
+        <div class="zona-imagen">
+            <input type="file" id="archivoImagen" name="archivoImagen" accept="image/png, image/jpeg, image/webp" onchange="mostrarVistaPrevia(event)" />
+            <p class="texto-ayuda">Formatos permitidos: JPG, PNG o WEBP.</p>
+            <!-- Esta imagen se mantiene oculta hasta que el usuario selecciona un archivo -->
+            <img id="vistaPrevia" src="" alt="Vista previa de la imagen seleccionada" />
+        </div>
+    </div>
+
+    <button type="submit" class="boton-primario">Publicar reporte</button>
+</form>
+
+@section Scripts {
+    <script>
+        // Aquí muestro la vista previa de la imagen apenas el usuario la selecciona, sin recargar la página
+        function mostrarVistaPrevia(evento) {
+            const archivo = evento.target.files[0];
+            const imagenPrevia = document.getElementById('vistaPrevia');
+
+            // Si no se seleccionó ningún archivo, oculto la vista previa
+            if (!archivo) {
+                imagenPrevia.style.display = 'none';
+                return;
+            }
+
+            // Convierto el archivo a una URL temporal para poder mostrarlo antes de enviarlo
+            const lector = new FileReader();
+            lector.onload = function (evento) {
+                imagenPrevia.src = evento.target.result;
+                imagenPrevia.style.display = 'block';
+            };
+            lector.readAsDataURL(archivo);
+        }
+    </script>
+}

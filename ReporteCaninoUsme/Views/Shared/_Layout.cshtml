@@ -1,0 +1,45 @@
+<!-- Aquí defino la estructura HTML que comparten todas las vistas de la aplicación -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Reporte Canino Usme</title>
+    <!-- Enlazo mi hoja de estilos propia -->
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <!-- Encabezado con el nombre del proyecto, visible en todas las páginas -->
+    <header class="encabezado">
+        <div class="contenedor encabezado-contenido">
+            <a class="marca" asp-controller="Reportes" asp-action="Index">
+                🐾 Reporte Canino Usme
+            </a>
+            <nav>
+                <a class="enlace-nav" asp-controller="Reportes" asp-action="Index">Reportes</a>
+                <a class="enlace-nav enlace-nav--boton" asp-controller="Reportes" asp-action="Create">+ Nuevo reporte</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Aquí se inserta el contenido específico de cada vista -->
+    <main class="contenedor contenido-principal">
+        @RenderBody()
+    </main>
+
+    <!-- Pie de página simple, indicando que es una versión beta local -->
+    <footer class="pie-pagina">
+        <div class="contenedor">
+            <p>Aplicación beta &middot; Versión local &middot; Localidad de Usme, Bogotá</p>
+        </div>
+    </footer>
+
+    <!-- Traigo jQuery y las librerías de validación no intrusiva de .NET para validar el formulario en el navegador -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/jquery.validate.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validation-unobtrusive/3.2.12/jquery.validate.unobtrusive.min.js"></script>
+
+    <!-- Aquí se inserta cualquier script propio que defina una vista específica -->
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

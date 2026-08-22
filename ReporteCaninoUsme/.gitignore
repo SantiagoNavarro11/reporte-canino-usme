@@ -1,0 +1,11 @@
+## Ignoro las carpetas de compilación que genera Visual Studio
+bin/
+obj/
+
+## Ignoro los archivos propios del usuario de Visual Studio
+.vs/
+*.user
+
+## Ignoro las imágenes subidas por los usuarios, no deben ir al repositorio
+wwwroot/uploads/*
+!wwwroot/uploads/.gitkeep

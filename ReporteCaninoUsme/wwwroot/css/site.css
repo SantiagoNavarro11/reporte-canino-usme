@@ -1,0 +1,377 @@
+/* Aquí defino las variables de color y tipografía que uso en toda la aplicación */
+:root {
+    --color-fondo: #FBF7F0;
+    --color-superficie: #FFFFFF;
+    --color-primario: #C9622C;
+    --color-primario-oscuro: #A24E22;
+    --color-acento: #3B6E5E;
+    --color-texto: #2E2A26;
+    --color-texto-suave: #6B6156;
+    --color-borde: #E7DDCD;
+    --color-error: #B3261E;
+    --radio-borde: 14px;
+    --sombra-suave: 0 4px 16px rgba(46, 42, 38, 0.08);
+}
+
+/* Reseteo básico para que los estilos se vean iguales en todos los navegadores */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    line-height: 1.5;
+}
+
+/* Uso esta clase para centrar el contenido y darle un ancho máximo cómodo de lectura */
+.contenedor {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* Estilos del encabezado superior */
+.encabezado {
+    background-color: var(--color-superficie);
+    border-bottom: 1px solid var(--color-borde);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.encabezado-contenido {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 16px;
+    padding-bottom: 16px;
+}
+
+.marca {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--color-primario-oscuro);
+    text-decoration: none;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.enlace-nav {
+    color: var(--color-texto);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+}
+
+.enlace-nav:hover {
+    color: var(--color-primario);
+}
+
+/* Este botón destaca la acción principal de crear un nuevo reporte */
+.enlace-nav--boton {
+    background-color: var(--color-primario);
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: var(--radio-borde);
+    transition: background-color 0.15s ease;
+}
+
+.enlace-nav--boton:hover {
+    background-color: var(--color-primario-oscuro);
+    color: #fff;
+}
+
+/* Espaciado general del contenido principal de cada página */
+.contenido-principal {
+    padding-top: 32px;
+    padding-bottom: 48px;
+    min-height: 60vh;
+}
+
+/* Encabezado de sección con título y subtítulo */
+.encabezado-seccion {
+    margin-bottom: 28px;
+}
+
+.encabezado-seccion h1 {
+    font-size: 1.75rem;
+    margin: 0 0 4px 0;
+    color: var(--color-texto);
+}
+
+.encabezado-seccion p {
+    color: var(--color-texto-suave);
+    margin: 0;
+}
+
+/* Cuadrícula donde se muestran las tarjetas de reportes */
+.rejilla-reportes {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+/* Tarjeta individual de cada reporte publicado */
+.tarjeta-reporte {
+    background-color: var(--color-superficie);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-borde);
+    overflow: hidden;
+    box-shadow: var(--sombra-suave);
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.15s ease;
+}
+
+.tarjeta-reporte:hover {
+    transform: translateY(-2px);
+}
+
+.tarjeta-reporte__imagen {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    background-color: var(--color-borde);
+}
+
+/* Uso este marcador cuando el reporte no tiene imagen adjunta */
+.tarjeta-reporte__sin-imagen {
+    width: 100%;
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #F1E9DB;
+    color: var(--color-texto-suave);
+    font-size: 2rem;
+}
+
+.tarjeta-reporte__cuerpo {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.tarjeta-reporte__barrio {
+    font-weight: 700;
+    color: var(--color-primario-oscuro);
+    font-size: 1.05rem;
+}
+
+.tarjeta-reporte__direccion {
+    font-size: 0.9rem;
+    color: var(--color-texto-suave);
+}
+
+.tarjeta-reporte__descripcion {
+    font-size: 0.9rem;
+    color: var(--color-texto);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.tarjeta-reporte__fecha {
+    font-size: 0.78rem;
+    color: var(--color-texto-suave);
+    margin-top: auto;
+    padding-top: 8px;
+}
+
+/* Mensaje que se muestra cuando todavía no hay reportes registrados */
+.estado-vacio {
+    text-align: center;
+    padding: 64px 24px;
+    color: var(--color-texto-suave);
+    background-color: var(--color-superficie);
+    border: 1px dashed var(--color-borde);
+    border-radius: var(--radio-borde);
+}
+
+.estado-vacio__icono {
+    font-size: 2.5rem;
+    margin-bottom: 12px;
+}
+
+/* Estilos del formulario de creación de reportes */
+.tarjeta-formulario {
+    background-color: var(--color-superficie);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-borde);
+    box-shadow: var(--sombra-suave);
+    padding: 28px;
+    max-width: 560px;
+    margin: 0 auto;
+}
+
+.grupo-campo {
+    margin-bottom: 20px;
+}
+
+.grupo-campo label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+    font-size: 0.92rem;
+}
+
+.grupo-campo input[type="text"],
+.grupo-campo textarea,
+.grupo-campo select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--color-borde);
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    background-color: #FFFDF9;
+    color: var(--color-texto);
+}
+
+.grupo-campo input:focus,
+.grupo-campo textarea:focus,
+.grupo-campo select:focus {
+    outline: none;
+    border-color: var(--color-primario);
+    box-shadow: 0 0 0 3px rgba(201, 98, 44, 0.15);
+}
+
+.grupo-campo textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+/* Texto de ayuda pequeño debajo de un campo */
+.texto-ayuda {
+    font-size: 0.8rem;
+    color: var(--color-texto-suave);
+    margin-top: 4px;
+}
+
+/* Mensaje de error de validación bajo cada campo */
+.texto-error {
+    font-size: 0.82rem;
+    color: var(--color-error);
+    margin-top: 4px;
+}
+
+/* Zona donde se sube la imagen, con vista previa */
+.zona-imagen {
+    border: 2px dashed var(--color-borde);
+    border-radius: var(--radio-borde);
+    padding: 16px;
+    text-align: center;
+    background-color: #FFFDF9;
+}
+
+.zona-imagen img {
+    max-width: 100%;
+    max-height: 200px;
+    border-radius: 10px;
+    margin-top: 12px;
+    display: none;
+}
+
+.boton-primario {
+    background-color: var(--color-primario);
+    color: #fff;
+    border: none;
+    border-radius: var(--radio-borde);
+    padding: 12px 20px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+    transition: background-color 0.15s ease;
+}
+
+.boton-primario:hover {
+    background-color: var(--color-primario-oscuro);
+}
+
+/* Botón secundario, por ejemplo para "Ver detalle" o "Cancelar" */
+.boton-secundario {
+    display: inline-block;
+    background-color: transparent;
+    color: var(--color-acento);
+    border: 1px solid var(--color-acento);
+    border-radius: var(--radio-borde);
+    padding: 10px 18px;
+    font-weight: 600;
+    text-decoration: none;
+    text-align: center;
+}
+
+.boton-secundario:hover {
+    background-color: rgba(59, 110, 94, 0.08);
+}
+
+/* Vista de detalle de un reporte individual */
+.detalle-reporte {
+    background-color: var(--color-superficie);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-borde);
+    box-shadow: var(--sombra-suave);
+    overflow: hidden;
+    max-width: 640px;
+    margin: 0 auto;
+}
+
+.detalle-reporte__imagen {
+    width: 100%;
+    max-height: 360px;
+    object-fit: cover;
+}
+
+.detalle-reporte__cuerpo {
+    padding: 24px;
+}
+
+.detalle-reporte__lista {
+    list-style: none;
+    padding: 0;
+    margin: 16px 0 0 0;
+}
+
+.detalle-reporte__lista li {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--color-borde);
+}
+
+.detalle-reporte__lista li:last-child {
+    border-bottom: none;
+}
+
+.detalle-reporte__etiqueta {
+    font-weight: 600;
+    color: var(--color-texto-suave);
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    display: block;
+    margin-bottom: 2px;
+}
+
+/* Pie de página */
+.pie-pagina {
+    border-top: 1px solid var(--color-borde);
+    padding: 20px 0;
+    text-align: center;
+}
+
+.pie-pagina p {
+    margin: 0;
+    font-size: 0.82rem;
+    color: var(--color-texto-suave);
+}

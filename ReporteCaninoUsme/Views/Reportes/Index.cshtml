@@ -1,0 +1,47 @@
+@model List<Reporte>
+@{
+    // Defino el título de la pestaña del navegador para esta vista
+    ViewData["Title"] = "Reportes";
+}
+
+<!-- Encabezado de la sección con el título de la página -->
+<div class="encabezado-seccion">
+    <h1>Reportes ciudadanos</h1>
+    <p>Casos de perros en condición de calle reportados por vecinos de Usme.</p>
+</div>
+
+@if (Model.Count == 0)
+{
+    <!-- Muestro este mensaje cuando todavía no hay ningún reporte registrado -->
+    <div class="estado-vacio">
+        <div class="estado-vacio__icono">🐕</div>
+        <p>Todavía no hay reportes registrados.</p>
+        <a class="boton-secundario" asp-action="Create">Crear el primer reporte</a>
+    </div>
+}
+else
+{
+    <!-- Recorro la lista de reportes y muestro cada uno como una tarjeta -->
+    <div class="rejilla-reportes">
+        @foreach (var reporte in Model)
+        {
+            <a class="tarjeta-reporte" asp-action="Details" asp-route-id="@reporte.Id">
+                @if (!string.IsNullOrEmpty(reporte.ImagenRuta))
+                {
+                    <img class="tarjeta-reporte__imagen" src="@reporte.ImagenRuta" alt="Foto del caso reportado en @reporte.Barrio" />
+                }
+                else
+                {
+                    <!-- Si el reporte no tiene imagen, muestro un marcador con un ícono -->
+                    <div class="tarjeta-reporte__sin-imagen">🐾</div>
+                }
+                <div class="tarjeta-reporte__cuerpo">
+                    <span class="tarjeta-reporte__barrio">@reporte.Barrio</span>
+                    <span class="tarjeta-reporte__direccion">@reporte.Direccion</span>
+                    <span class="tarjeta-reporte__descripcion">@reporte.Descripcion</span>
+                    <span class="tarjeta-reporte__fecha">@reporte.FechaReporte.ToString("dd/MM/yyyy hh:mm tt")</span>
+                </div>
+            </a>
+        }
+    </div>
+}
